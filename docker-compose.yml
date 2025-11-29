@@ -1,0 +1,46 @@
+# Versión de la sintaxis de Docker Compose. La versión "3.8" es moderna y compatible.
+version: "3.8"
+
+services:
+  # Nombre del servicio. Puedes usar este nombre para conectar desde otros contenedores.
+  db:
+    # Imagen oficial de PostgreSQL. Usar una versión específica (ej. "15-alpine") es una buena práctica.
+    # La etiqueta "-alpine" usa una versión más ligera de Linux, lo cual es eficiente.
+    image: postgres:15-alpine
+
+    # Nombre del contenedor para identificarlo fácilmente.
+    container_name: postgres_db
+
+    # Mapeo de puertos. Expone el puerto 5432 del contenedor al puerto 5432 de tu máquina.
+    # Formato: <PUERTO_HOST>:<PUERTO_CONTENEDOR>
+    ports:
+      - "5432:5432"
+
+    # Variables de entorno para configurar la instancia de PostgreSQL.
+    # ¡Importante! Es mejor manejar los secretos (como la contraseña) usando un archivo .env.
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-user} # Usa la variable del .env o 'user' como defecto
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password} # Usa la variable del .env o 'password' como defecto
+      POSTGRES_DB: ${POSTGRES_DB:-mydatabase} # Usa la variable del .env o 'mydatabase' como defecto
+    
+    # Volúmenes para persistencia de datos.
+    # Esto asegura que los datos de tu base de datos no se pierdan si el contenedor se detiene o se elimina.
+    # El nombre "postgres_data" es un volumen nombrado gestionado por Docker.
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    # Política de reinicio. "always" intentará reiniciar el contenedor siempre que se detenga.
+    # "unless-stopped" es otra buena opción si lo detienes manualmente.
+    restart: always
+
+    # Comprobación de estado (healthcheck).
+    # Docker verificará periódicamente si la base de datos está saludable y lista para aceptar conexiones.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-user} -d ${POSTGRES_DB:-mydatabase}"]
+      interval: 10s # Comprobar cada 10 segundos
+      timeout: 5s   # Esperar 5 segundos por una respuesta
+      retries: 5    # Intentar 5 veces antes de marcar como "unhealthy"
+
+# Docker gestionará la creación y el ciclo de vida de este volumen.
+volumes:
+  postgres_data:

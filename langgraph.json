@@ -1,0 +1,16 @@
+{
+  "$schema": "https://langgra.ph/schema.json",
+  "dependencies": ["."],
+  "graphs": {
+    "agent": "./src/agents/chat.py:agent",
+    "msg-state": "./src/agents/msg-state.py:agent",
+    "chatbot-gen-ai": "./src/agents/chatbot-gen-ai.py:agent",
+    "real_agent_react": "./src/agents/real_agent_react.py:agent",
+    "openai-simple-rag": "./src/agents/openai-simple-rag.py:agent",
+    "linkedin-post-generator-prompt-chaining": "./src/agents/workflows/linkedin-post-generator-prompt-chaining.py:agent",
+    "orchestator-worker-pattern": "./src/agents/orchestator-worker-pattern.py:agent",
+    "evaluator-optimizer": "./src/agents/evaluator-optimizer.py:agent",
+    "seller": "./src/agents/seller/agent.py:compile_seller_agent"
+  },
+  "env": ".env"
+}

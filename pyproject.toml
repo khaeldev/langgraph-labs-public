@@ -1,0 +1,24 @@
+[project]
+name = "langgraph-agent-labs"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fal-client>=0.8.1",
+    "fastapi[standard]>=0.119.1",
+    "langchain>=1.0.0",
+    "langchain-openai>=1.0.0",
+    "langchain-tavily>=0.2.12",
+    "langgraph>=1.0.0",
+    "langgraph-api>=0.4.44",
+    "langgraph-checkpoint-postgres>=3.0.0",
+    "psycopg-binary>=3.2.11",
+    "pydantic-settings>=2.11.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.0.0",
+    "langgraph-cli[inmem]>=0.4.4",
+]
